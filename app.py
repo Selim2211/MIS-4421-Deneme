@@ -13,8 +13,7 @@ def get_order():
     order_id = request.args.get("id")
     conn = sqlite3.connect("shop.db")
     cur = conn.cursor()
-    query = "SELECT * FROM orders WHERE id = '" + order_id + "'"
-    cur.execute(query)
+    cur.execute("SELECT * FROM orders WHERE id = ?", (order_id,))
     return str(cur.fetchone())
 
 
