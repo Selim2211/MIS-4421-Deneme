@@ -1,0 +1,27 @@
+rules:
+  - id: sql-injection-string-concat
+    languages: [python]
+    severity: ERROR
+    message: SQL query is built by adding user input to a string. This can cause SQL injection. Use a parameterized query.
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $Q = "..." + $X + "..."
+              ...
+              $CUR.execute($Q)
+          - pattern: $CUR.execute("..." + $X + "...")
+  - id: subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess is called with shell=True and outside input. This can cause command injection. Pass a list and remove shell=True.
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+  - id: hardcoded-password
+    languages: [python]
+    severity: WARNING
+    message: A password is written directly in the code. Read it from an environment variable or a secret store.
+    pattern-regex: (?i)(password|secret)\s*=\s*["'][^"']+["']
+  - id: unsafe-yaml-load
+    languages: [python]
+    severity: ERROR
+    message: yaml.load() without a safe loader can run code from the file. Use yaml.safe_load().
+    pattern: yaml.load($X)

@@ -1,0 +1,13 @@
+name: Semgrep
+on:
+  pull_request: {}
+  workflow_dispatch: {}
+jobs:
+  semgrep:
+    name: semgrep-scan
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - run: semgrep scan --config .semgrep/rules.yml --error
